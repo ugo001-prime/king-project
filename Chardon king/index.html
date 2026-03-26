@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHARDON KING - Tyre & Battery Shop</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo" onclick="showPage('home')">
+          <i class="fas fa-car"></i> CHARDON KING
+        </div>
+        <div class="nav-links">
+          <a onclick="showPage('home')">Home</a>
+          <a onclick="showPage('products')">Products</a>
+          <a onclick="showPage('contact')">Contact</a>
+          <a onclick="showPage('admin')">Admin</a>
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page">
+      <div class="hero">
+        <h1>Quality Tyres & Batteries</h1>
+        <p>Get the best deals on premium car tyres and batteries</p>
+        <button class="btn" onclick="showPage('products')">Shop Now</button>
+      </div>
+
+      <div class="container">
+        <h2 class="section-title">Our Categories</h2>
+        <div class="categories">
+          <div class="category-card" onclick="filterProducts('tyres')">
+            <div class="category-icon">🚗</div>
+            <h3>Car Tyres</h3>
+            <p>All sizes available</p>
+          </div>
+          <div class="category-card" onclick="filterProducts('batteries')">
+            <div class="category-icon">🔋</div>
+            <h3>Batteries</h3>
+            <p>Long-lasting power</p>
+          </div>
+          <div class="category-card" onclick="filterProducts('accessories')">
+            <div class="category-icon">🔧</div>
+            <h3>Accessories</h3>
+            <p>Tools & more</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid" id="featuredProducts"></div>
+      </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="hidden">
+      <div class="container">
+        <h2 class="section-title">All Products</h2>
+        <div class="filter-buttons">
+          <button class="btn btn-primary" onclick="filterProducts('all')">
+            All
+          </button>
+          <button class="btn btn-primary" onclick="filterProducts('tyres')">
+            Tyres
+          </button>
+          <button class="btn btn-primary" onclick="filterProducts('batteries')">
+            Batteries
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="filterProducts('accessories')"
+          >
+            Accessories
+          </button>
+        </div>
+        <div class="products-grid" id="allProducts"></div>
+      </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="hidden">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-section">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <h3>Get In Touch</h3>
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>7,Hawley Street, Lagos, Nigeria</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+234 8130846825</span>
+                <span>+234 8061200136</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>info@chardonking.com</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <span>Mon - Sat: 8:00 AM - 6:00 PM</span>
+              </div>
+            </div>
+            <div class="contact-form">
+              <h3>Send Message</h3>
+              <input type="text" id="contactName" placeholder="Your Name" />
+              <input type="email" id="contactEmail" placeholder="Your Email" />
+              <input type="text" id="contactSubject" placeholder="Subject" />
+              <textarea
+                id="contactMessage"
+                placeholder="Your Message"
+              ></textarea>
+              <button class="btn btn-primary" onclick="sendMessage()">
+                Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin-page" class="hidden">
+      <div class="container">
+        <h2 class="section-title">Admin Panel</h2>
+        <div class="admin-panel">
+          <h3>Add New Product</h3>
+          <div class="admin-form">
+            <input type="text" id="productName" placeholder="Product Name" />
+            <select id="productCategory">
+              <option value="tyres">Tyres</option>
+              <option value="batteries">Batteries</option>
+              <option value="accessories">Accessories</option>
+            </select>
+            <input type="number" id="productPrice" placeholder="Price ($)" />
+            <textarea id="productDesc" placeholder="Description"></textarea>
+            <input
+              type="text"
+              id="productImage"
+              placeholder="Image URL (or leave blank for default)"
+            />
+            <button class="btn btn-primary" onclick="addProduct()">
+              Add Product
+            </button>
+          </div>
+
+          <div class="admin-products">
+            <h3>Manage Products</h3>
+            <div id="adminProductList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+        <span class="close-cart" onclick="toggleCart()"
+          ><i class="fas fa-times"></i
+        ></span>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-total" id="cartTotal">
+        Total: $<span id="totalAmount">0</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">
+        Checkout
+      </button>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+      <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="" />
+        <h2 id="modalTitle"></h2>
+        <p id="modalPrice"></p>
+        <p id="modalDesc"></p>
+        <button class="btn btn-primary" id="modalAddToCart">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Added to cart!</div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 CHARDON KING. All rights reserved.</p>
+      <p>Quality Tyres & Batteries for Your Vehicle</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+  </body>
+</html>
